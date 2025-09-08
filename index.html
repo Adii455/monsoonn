@@ -1,0 +1,3043 @@
+I'll fix the bugs and improve the website functionality. Here's the enhanced version with fixed issues:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMagic | Ultimate Movie Database</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a0e17;
+            --primary-light: #151c29;
+            --secondary: #1a1f2b;
+            --accent: #e11d48;
+            --accent-hover: #be123c;
+            --hero: #3730a3;
+            --light: #f8fafc;
+            --gold: #f59e0b;
+            --text-secondary: #94a3b8;
+            --avengers-blue: #0d47a1;
+            --avengers-red: #b71c1c;
+            --iron-man: #f57c00;
+            --captain: #0277bd;
+            --hulk: #2e7d32;
+            --thor: #5d4037;
+            --black-widow: #880e4f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(10, 14, 23, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--avengers-blue), var(--avengers-red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo i {
+            color: var(--gold);
+            font-size: 1.6rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(90deg, var(--avengers-blue), var(--avengers-red));
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .mobile-nav-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            width: 300px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+        
+        .search-bar:focus-within {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 0 15px rgba(229, 62, 62, 0.15);
+        }
+        
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.3rem;
+            flex: 1;
+            outline: none;
+        }
+        
+        .search-bar input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .search-bar button {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://wallpaperaccess.com/full/1076854.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(183, 28, 28, 0.2) 0%, rgba(13, 71, 161, 0.2) 70%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--avengers-blue), var(--avengers-red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            color: var(--light);
+        }
+        
+        .btn {
+            padding: 0.8rem 2rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s;
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(225, 29, 72, 0.3);
+            background: var(--accent-hover);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--avengers-blue), var(--avengers-red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .section-description {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .featured-slider {
+            padding: 4rem 0;
+            position: relative;
+            background: var(--primary-light);
+        }
+        
+        .slider-container {
+            width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 1rem 5%;
+        }
+        
+        .slider-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .slider {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+        
+        .movie-card {
+            flex: 0 0 250px;
+            background: var(--secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            height: 480px;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border-color: rgba(255,255,255,0.1);
+        }
+        
+        .movie-poster {
+            height: 375px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .movie-poster::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, var(--secondary), transparent);
+        }
+        
+        .movie-info {
+            padding: 1.5rem;
+            position: relative;
+        }
+        
+        .movie-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .movie-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.7rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .movie-meta .year {
+            color: var(--gold);
+            font-weight: 500;
+        }
+        
+        .movie-meta .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .movie-meta .rating i {
+            color: var(--gold);
+        }
+        
+        .movie-synopsis {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.6;
+        }
+        
+        .recommendation {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .must-watch {
+            background: #059669;
+            color: white;
+        }
+        
+        .good {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .average {
+            background: #d97706;
+            color: white;
+        }
+        
+        .skip {
+            background: #dc2626;
+            color: white;
+        }
+        
+        .stream-platforms {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.7rem;
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+        }
+        
+        .platform-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .platform-icon:hover {
+            transform: scale(1.15);
+        }
+        
+        .netflix {
+            background-color: #e50914;
+            color: white;
+        }
+        
+        .prime {
+            background-color: #00a8e1;
+            color: white;
+        }
+        
+        .disney {
+            background-color: #113ccf;
+            color: white;
+        }
+        
+        .apple {
+            background-color: #000;
+            color: white;
+        }
+        
+        .hbo {
+            background-color: #5822b4;
+            color: white;
+        }
+        
+        .hulu {
+            background-color: #1ce783;
+            color: black;
+        }
+        
+        .watch-btn {
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .watch-btn:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+        
+        .categories-section {
+            padding: 5rem 0;
+            background: var(--primary);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .category-card {
+            background: var(--secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .category-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .category-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            transition: background 0.3s;
+        }
+        
+        .category-card:hover .category-img::before {
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .category-info {
+            padding: 1.5rem;
+        }
+        
+        .category-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+            font-size: 1.4rem;
+        }
+        
+        .category-info p {
+            color: var(--text-secondary);
+        }
+        
+        .stats {
+            display: flex;
+            margin-top: 0.8rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .stats div {
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .stats i {
+            color: var(--accent);
+        }
+        
+        .category-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0,0,0,0.6);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+        
+        .awards-section {
+            padding: 5rem 0;
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+        }
+        
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .award-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .award-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--avengers-blue), var(--avengers-red));
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .award-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .award-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .award-card:hover .award-icon {
+            transform: scale(1.1);
+        }
+        
+        .award-name {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+        
+        .award-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .trending-section {
+            padding: 5rem 0;
+            background: linear-gradient(to right, var(--primary-light), var(--primary));
+        }
+        
+        .trending-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .platforms-section {
+            padding: 5rem 0;
+            background: var(--primary);
+        }
+        
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .platform-card {
+            background: var(--secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.1);
+        }
+        
+        .platform-logo {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            transition: transform 0.3s;
+        }
+        
+        .platform-card:hover .platform-logo {
+            transform: scale(1.1);
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+        
+        .platform-count {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .actor-section {
+            padding: 5rem 0;
+            background: var(--primary-light);
+        }
+        
+        .actor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .actor-card {
+            background: var(--secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        
+        .actor-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.1);
+        }
+        
+        .actor-photo {
+            height: 250px;
+            background-size: cover;
+            background-position: top center;
+            position: relative;
+        }
+        
+        .actor-photo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to top, var(--secondary), transparent);
+        }
+        
+        .actor-info {
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .actor-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+        
+        .actor-details {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .actor-movies {
+            color: var(--gold);
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        
+        .language-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+        }
+        
+        .language-switch button {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .language-switch button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+        
+        .filter-button {
+            padding: 0.6rem 1.2rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-button:hover, .filter-button.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(225, 29, 72, 0.2);
+        }
+        
+        .filter-button.active {
+            position: relative;
+        }
+        
+        .filter-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        
+        .newsletter {
+            padding: 5rem 0;
+            background: url('https://wallpaperaccess.com/full/1076992.jpg') center/cover no-repeat;
+            position: relative;
+            text-align: center;
+        }
+        
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(3px);
+        }
+        
+        .newsletter-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .newsletter h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--avengers-blue), var(--avengers-red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.05);
+            color: var(--light);
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            padding: 1rem 1.5rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background: var(--accent-hover);
+        }
+        
+        footer {
+            background: var(--primary);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 2px;
+            background: var(--accent);
+            bottom: -8px;
+            left: 0;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--light);
+            transform: translateX(5px);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(225, 29, 72, 0.2);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--secondary);
+            width: 90%;
+            max-width: 900px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            transform: scale(0.8);
+            transition: all 0.3s;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.5);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+        
+        .modal-close:hover {
+            background: var(--accent);
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+        
+        .modal-poster {
+            height: 100%;
+            min-height: 500px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .modal-poster::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to right, rgba(26, 31, 43, 0.5), transparent);
+        }
+        
+        .modal-details {
+            padding: 2rem;
+            max-height: 500px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) var(--secondary);
+        }
+        
+        .modal-details::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .modal-details::-webkit-scrollbar-track {
+            background: var(--secondary);
+        }
+        
+        .modal-details::-webkit-scrollbar-thumb {
+            background-color: var(--accent);
+            border-radius: 10px;
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--text-secondary);
+        }
+        
+        .modal-meta .rating {
+            color: var(--gold);
+        }
+        
+        .modal-synopsis {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: var(--light);
+        }
+        
+        .modal-cast {
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-cast h3 {
+            margin-bottom: 1rem;
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+        
+        .cast-list {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            scrollbar-width: none;
+        }
+        
+        .cast-list::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .cast-item {
+            flex: 0 0 80px;
+            text-align: center;
+        }
+        
+        .cast-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            background-size: cover;
+            background-position: center;
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+        
+        .cast-item:hover .cast-photo {
+            transform: scale(1.1);
+            border-color: var(--accent);
+        }
+        
+        .cast-name {
+            font-size: 0.8rem;
+            color: var(--light);
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .modal-actions button {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .watch-button {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .watch-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(225, 29, 72, 0.2);
+        }
+        
+        .watchlist-button {
+            background: rgba(255,255,255,0.05);
+            color: var(--light);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .watchlist-button:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+        
+        .similar-movies {
+            margin-top: 2rem;
+        }
+        
+        .similar-movies h3 {
+            margin-bottom: 1rem;
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+        
+        .similar-list {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            scrollbar-width: none;
+        }
+        
+        .similar-list::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .similar-item {
+            flex: 0 0 100px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .similar-poster {
+            height: 150px;
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .similar-item:hover .similar-poster {
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+        
+        .similar-title {
+            font-size: 0.8rem;
+            color: var(--light);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                max-width: 300px;
+                background: var(--secondary);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 2rem;
+                transition: all 0.5s ease;
+                z-index: 99;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .mobile-nav-toggle {
+                display: block;
+            }
+            
+            .mobile-nav-close {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                background: none;
+                border: none;
+                color: var(--light);
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .search-bar {
+                width: 200px;
+            }
+            
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-poster {
+                height: 300px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .movie-card {
+                flex: 0 0 200px;
+                height: 420px;
+            }
+            
+            .movie-poster {
+                height: 300px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                border-radius: 12px;
+                overflow: hidden;
+            }
+            
+            .newsletter-form input, .newsletter-form button {
+                width: 100%;
+                border-radius: 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .movie-card {
+                flex: 0 0 180px;
+                height: 400px;
+            }
+            
+            .movie-poster {
+                height: 260px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Custom classes for movie genres */
+        .action { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://wallpaperaccess.com/full/1076992.jpg') center/cover; }
+        .drama { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://wallpaperaccess.com/full/1076908.jpg') center/cover; }
+        .comedy { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://wallpaperaccess.com/full/1651443.jpg') center/cover; }
+        .thriller { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://wallpaperaccess.com/full/1615128.jpg') center/cover; }
+        .romance { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://wallpaperaccess.com/full/1651516.jpg') center/cover; }
+        .sci-fi { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://wallpaperaccess.com/full/1920037.jpg') center/cover; }
+        
+        /* Animation keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .animate-fade {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .animate-slide {
+            animation: slideUp 0.8s ease forwards;
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Fallback image styles for error handling */
+        .img-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #2a3446;
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+        
+        /* Loading skeleton styles */
+        .skeleton {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--secondary);
+        }
+        
+        .skeleton::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            transform: translateX(-100%);
+            background-image: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0,
+                rgba(255, 255, 255, 0.05) 20%,
+                rgba(255, 255, 255, 0.1) 60%,
+                rgba(255, 255, 255, 0)
+            );
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        /* Genre pills for modal */
+        .genre-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .genre-pill {
+            padding: 0.3rem 0.8rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Tooltip styles */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 120px;
+            background-color: rgba(0,0,0,0.8);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Page loader */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            border-top: 5px solid var(--accent);
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 99;
+            box-shadow: 0 5px 15px rgba(225, 29, 72, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--accent-hover);
+            transform: translateY(-5px);
+        }
+        
+        /* Error state styles */
+        .error-state {
+            padding: 2rem;
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+        
+        .error-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .error-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .error-message {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader"></div>
+        <p>Loading amazing movies...</p>
+    </div>
+
+    <!-- Language Switcher -->
+    <div class="language-switch">
+        <button id="langToggle"><i class="fas fa-globe"></i> English / हिंदी</button>
+    </div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-film"></i> CineMagic</div>
+        
+        <button class="mobile-nav-toggle" id="navToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="nav-links" id="navLinks">
+            <button class="mobile-nav-close" id="navClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <a href="#home" class="active">Home</a>
+            <a href="#indian">Indian Cinema</a>
+            <a href="#international">International</a>
+            <a href="#actors">Actors</a>
+            <a href="#awards">Awards</a>
+            <a href="#streaming">Streaming</a>
+        </div>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Search for movies, actors..." id="searchInput">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content animate-fade">
+            <h1>Discover Cinema Magic</h1>
+            <p>Explore our curated collection of 20,000+ films from around the world, from Bollywood blockbusters to Malayalam masterpieces, Hollywood classics to French new wave.</p>
+            <button class="btn animate-pulse" id="exploreBtn"><i class="fas fa-compass"></i> Start Exploring</button>
+        </div>
+    </header>
+
+    <!-- Editor's Picks Section -->
+    <section class="featured-slider">
+        <div class="container">
+            <div class="section-header animate-slide">
+                <h2 class="section-title">Editor's Picks</h2>
+                <p class="section-description">Our curated selection of must-watch films that define cinema excellence across genres and regions.</p>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-button active" data-filter="all"><i class="fas fa-border-all"></i> All</button>
+                <button class="filter-button" data-filter="trending"><i class="fas fa-fire"></i> Trending</button>
+                <button class="filter-button" data-filter="award"><i class="fas fa-award"></i> Award Winners</button>
+                <button class="filter-button" data-filter="classic"><i class="fas fa-star"></i> Classics</button>
+                <button class="filter-button" data-filter="new"><i class="fas fa-calendar-alt"></i> New Releases</button>
+            </div>
+            
+            <div class="slider-container">
+                <div class="slider" id="editorsPicksSlider">
+                    <!-- Movie cards will be loaded via JavaScript -->
+                    <div class="movie-card skeleton">
+                        <div class="movie-poster skeleton"></div>
+                        <div class="movie-info">
+                            <h3 class="movie-title skeleton">Loading...</h3>
+                            <div class="movie-meta skeleton"></div>
+                            <p class="movie-synopsis skeleton"></p>
+                            <span class="recommendation skeleton"></span>
+                        </div>
+                    </div>
+                    <div class="movie-card skeleton">
+                        <div class="movie-poster skeleton"></div>
+                        <div class="movie-info">
+                            <h3 class="movie-title skeleton">Loading...</h3>
+                            <div class="movie-meta skeleton"></div>
+                            <p class="movie-synopsis skeleton"></p>
+                            <span class="recommendation skeleton"></span>
+                        </div>
+                    </div>
+                    <div class="movie-card skeleton">
+                        <div class="movie-poster skeleton"></div>
+                        <div class="movie-info">
+                            <h3 class="movie-title skeleton">Loading...</h3>
+                            <div class="movie-meta skeleton"></div>
+                            <p class="movie-synopsis skeleton"></p>
+                            <span class="recommendation skeleton"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Indian Cinema Section -->
+    <section id="indian" class="categories-section">
+        <div class="container">
+            <div class="section-header animate-slide">
+                <h2 class="section-title">Indian Cinema</h2>
+                <p class="section-description">Explore the rich diversity of Indian filmmaking across languages and regions, from mainstream blockbusters to artistic masterpieces.</p>
+            </div>
+            
+            <div class="category-grid">
+                <div class="category-card" data-category="bollywood">
+                    <div class="category-img" style="background-image: url('https://cdn.dnaindia.com/sites/default/files/styles/full/public/2019/10/13/872773-bollywood-thinkstock-091219.jpg');"></div>
+                    <div class="category-tag">5000+ films</div>
+                    <div class="category-info">
+                        <h3>Bollywood</h3>
+                        <p>Hindi cinema masterpieces that shaped generations</p>
+                        <div class="stats">
+                            <div><i class="fas fa-film"></i> 5000+ movies</div>
+                            <div><i class="fas fa-star"></i> 300+ classics</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category="malayalam">
+                    <div class="category-img" style="background-image: url('https://img.onmanorama.com/content/dam/mm/en/entertainment/movie-reviews/images/2022/4/28/malayalam-films-1.jpg');"></div>
+                    <div class="category-tag">2500+ films</div>
+                    <div class="category-info">
+                        <h3>Malayalam</h3>
+                        <p>Critically acclaimed stories that redefine cinema</p>
+                        <div class="stats">
+                            <div><i class="fas fa-film"></i> 2500+ movies</div>
+                            <div><i class="fas fa-star"></i> 250+ award winners</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category="tamil">
+                    <div class="category-img" style="background-image: url('https://img.onmanorama.com/content/dam/mm/en/entertainment/movie-reviews/images/2021/11/13/tamil-movies.jpg');"></div>
+                    <div class="category-tag">3000+ films</div>
+                    <div class="category-info">
+                        <h3>Tamil</h3>
+                        <p>Kollywood hits and classics that entertain and inspire</p>
+                        <div class="stats">
+                            <div><i class="fas fa-film"></i> 3000+ movies</div>
+                            <div><i class="fas fa-star"></i> 200+ blockbusters</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category="telugu">
+                    <div class="category-img" style="background-image: url('https://static.toiimg.com/photo/msid-88312302/88312302.jpg');"></div>
+                    <div class="category-tag">2800+ films</div>
+                    <div class="category-info">
+                        <h3>Telugu</h3>
+                        <p>Tollywood spectacles with grand vision and scale</p>
+                        <div class="stats">
+                            <div><i class="fas fa-film"></i> 2800+ movies</div>
+                            <div><i class="fas fa-star"></i> 180+ epics</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category="marathi">
+                    <div class="category-img" style="background-image: url('https://images.news18.com/ibnlive/uploads/2021/12/marathi-cinema-16401466393x2.jpg');"></div>
+                    <div class="category-tag">1500+ films</div>
+                    <div class="category-info">
+                        <h3>Marathi</h3>
+                        <p>Rich storytelling with cultural depth</p>
+                        <div class="stats">
+                            <div><i class="fas fa-film"></i> 1500+ movies</div>
+                            <div><i class="fas fa-star"></i> 120+ gems</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category="bengali">
+                    <div class="category-img" style="background-image: url('https://images.hindustantimes.com/rf/image_size_960x540/HT/p2/2018/04/16/Pictures/_0b7beebe-4149-11e8-8c5f-3c6cc031651e.jpg');"></div>
+                    <div class="category-tag">1800+ films</div>
+                    <div class="category-info">
+                        <h3>Bengali</h3>
+                        <p>Artistic excellence with profound themes</p>
+                        <div class="stats">
+                            <div><i class="fas fa-film"></i> 1800+ movies</div>
+                            <div><i class="fas fa-star"></i> 150+ masterpieces</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-container">
+                <h3 style="margin: 2rem 0 1rem; font-size: 1.5rem; color: var(--gold);">Recent Bollywood Hits</h3>
+                <div class="slider" id="bollywoodSlider">
+                    <!-- Bollywood movies will be loaded via JavaScript -->
+                </div>
+                
+                <h3 style="margin: 2rem 0 1rem; font-size: 1.5rem; color: var(--gold);">Malayalam Cinema Masterpieces</h3>
+                <div class="slider" id="malayalamSlider">
+                    <!-- Malayalam movies will be loaded via JavaScript -->
+                </div>
+                
+                <h3 style="margin: 2rem 0 1rem; font-size: 1.5rem; color: var(--gold);">Tamil Cinema Blockbusters</h3>
+                <div class="slider" id="tamilSlider">
+                    <!-- Tamil movies will be loaded via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- International Cinema Section -->
+    <section id="international" class="featured-slider">
+        <div class="container">
+            <div class="section-header animate-slide">
+                <h2 class="section-title">International Cinema</h2>
+                <p class="section-description">Discover acclaimed films from around the world that have captured the hearts of audiences globally.</p>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-button active" data-filter="all"><i class="fas fa-globe-americas"></i> All</button>
+                <button class="filter-button" data-filter="hollywood"><i class="fas fa-flag-usa"></i> Hollywood</button>
+                <button class="filter-button" data-filter="european"><i class="fas fa-landmark"></i> European</button>
+                <button class="filter-button" data-filter="asian"><i class="fas fa-torii-gate"></i> Asian</button>
+                <button class="filter-button" data-filter="latin"><i class="fas fa-film"></i> Latin American</button>
+                <button class="filter-button" data-filter="classic"><i class="fas fa-star"></i> Classics</button>
+            </div>
+            
+            <div class="slider-container">
+                <h3 style="margin: 2rem 0 1rem; font-size: 1.5rem; color: var(--gold);">Oscar Winners</h3>
+                <div class="slider" id="oscarSlider">
+                    <!-- Oscar winning movies will be loaded via JavaScript -->
+                </div>
+                
+                <h3 style="margin: 2rem 0 1rem; font-size: 1.5rem; color: var(--gold);">Asian Cinema Classics</h3>
+                <div class="slider" id="asianSlider">
+                    <!-- Asian movies will be loaded via JavaScript -->
+                </div>
+                
+                <h3 style="margin: 2rem 0 1rem; font-size: 1.5rem; color: var(--gold);">European Masterpieces</h3>
+                <div class="slider" id="europeanSlider">
+                    <!-- European movies will be loaded via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards" class="awards-section">
+        <div class="container">
+            <div class="section-header animate-slide">
+                <h2 class="section-title">Award Winners</h2>
+                <p class="section-description">Explore films that have been recognized for their excellence at prestigious film awards ceremonies worldwide.</p>
+            </div>
+            
+            <div class="awards-grid">
+                <div class="award-card" data-award="oscar">
+                    <div class="award-icon"><i class="fas fa-trophy"></i></div>
+                    <h3 class="award-name">Oscar Winners</h3>
+                    <p class="award-description">Films that have received the prestigious Academy Award for their exceptional achievement in filmmaking.</p>
+                    <button class="btn">Explore <i class="fas fa-arrow-right"></i></button>
+                </div>
+                
+                <div class="award-card" data-award="cannes">
+                    <div class="award-icon"><i class="fas fa-film"></i></div>
+                    <h3 class="award-name">Cannes Film Festival</h3>
+                    <p class="award-description">Films that have won the Palme d'Or at the world's most prestigious film festival.</p>
+                    <button class="btn">Explore <i class="fas fa-arrow-right"></i></button>
+                </div>
+                
+                <div class="award-card" data-award="national">
+                    <div class="award-icon"><i class="fas fa-star"></i></div>
+                    <h3 class="award-name">National Film Awards</h3>
+                    <p class="award-description">Indian films that have been honored with the country's highest film award.</p>
+                    <button class="btn">Explore <i class="fas fa-arrow-right"></i></button>
+                </div>
+                
+                <div class="award-card" data-award="golden-globe">
+                    <div class="award-icon"><i class="fas fa-globe"></i></div>
+                    <h3 class="award-name">Golden Globe Awards</h3>
+                    <p class="award-description">Films recognized by the Hollywood Foreign Press Association for their excellence in cinema.</p>
+                    <button class="btn">Explore <i class="fas fa-arrow-right"></i></button>
+                </div>
+                
+                <div class="award-card" data-award="bafta">
+                    <div class="award-icon"><i class="fas fa-mask"></i></div>
+                    <h3 class="award-name">BAFTA Awards</h3>
+                    <p class="award-description">Films that have won the prestigious British Academy Film Awards.</p>
+                    <button class="btn">Explore <i class="fas fa-arrow-right"></i></button>
+                </div>
+                
+                <div class="award-card" data-award="filmfare">
+                    <div class="award-icon"><i class="fas fa-video"></i></div>
+                    <h3 class="award-name">Filmfare Awards</h3>
+                    <p class="award-description">The most prestigious film awards for Indian cinema across multiple languages.</p>
+                    <button class="btn">Explore <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Streaming Platforms Section -->
+    <section id="streaming" class="platforms-section">
+        <div class="container">
+            <div class="section-header animate-slide">
+                <h2 class="section-title">Streaming Platforms</h2>
+                <p class="section-description">Find your favorite movies and shows across popular streaming services worldwide.</p>
+            </div>
+            
+            <div class="platforms-grid">
+                <div class="platform-card" data-platform="netflix">
+                    <div class="platform-logo netflix"><i class="fab fa-netflix"></i></div>
+                    <h3 class="platform-name">Netflix</h3>
+                    <p class="platform-count">7500+ titles</p>
+                </div>
+                
+                <div class="platform-card" data-platform="prime">
+                    <div class="platform-logo prime"><i class="fab fa-amazon"></i></div>
+                    <h3 class="platform-name">Prime Video</h3>
+                    <p class="platform-count">8000+ titles</p>
+                </div>
+                
+                <div class="platform-card" data-platform="disney">
+                    <div class="platform-logo disney"><i class="fab fa-disney-plus"></i></div>
+                    <h3 class="platform-name">Disney+</h3>
+                    <p class="platform-count">4000+ titles</p>
+                </div>
+                
+                <div class="platform-card" data-platform="hbo">
+                    <div class="platform-logo hbo"><i class="fas fa-play"></i></div>
+                    <h3 class="platform-name">HBO Max</h3>
+                    <p class="platform-count">3500+ titles</p>
+                </div>
+                
+                <div class="platform-card" data-platform="apple">
+                    <div class="platform-logo apple"><i class="fab fa-apple"></i></div>
+                    <h3 class="platform-name">Apple TV+</h3>
+                    <p class="platform-count">500+ titles</p>
+                </div>
+                
+                <div class="platform-card" data-platform="hulu">
+                    <div class="platform-logo hulu"><i class="fas fa-tv"></i></div>
+                    <h3 class="platform-name">Hulu</h3>
+                    <p class="platform-count">4500+ titles</p>
+                </div>
+            </div>
+            
+            <div class="slider-container">
+                <h3 style="margin: 2rem 0 1rem; font-size: 1.5rem; color: var(--gold);">Now Trending on Netflix</h3>
+                <div class="slider" id="netflixSlider">
+                    <!-- Netflix movies will be loaded via JavaScript -->
+                </div>
+                
+                <h3 style="margin: 2rem 0 1rem; font-size: 1.5rem; color: var(--gold);">Popular on Amazon Prime</h3>
+                <div class="slider" id="primeSlider">
+                    <!-- Prime movies will be loaded via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actors Section -->
+    <section id="actors" class="actor-section">
+        <div class="container">
+            <div class="section-header animate-slide">
+                <h2 class="section-title">Iconic Actors</h2>
+                <p class="section-description">Explore the careers and filmographies of legendary performers who have shaped cinema across the globe.</p>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-button active" data-filter="all"><i class="fas fa-globe"></i> All</button>
+                <button class="filter-button" data-filter="hollywood"><i class="fas fa-flag-usa"></i> Hollywood</button>
+                <button class="filter-button" data-filter="bollywood"><i class="fas fa-film"></i> Bollywood</button>
+                <button class="filter-button" data-filter="south-indian"><i class="fas fa-tv"></i> South Indian</button>
+                <button class="filter-button" data-filter="international"><i class="fas fa-theater-masks"></i> International</button>
+            </div>
+            
+            <div class="actor-grid" id="actorGrid">
+                <!-- Actors will be loaded via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to our newsletter to get weekly curated recommendations and updates about new releases across streaming platforms.</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Your email address" id="newsletterEmail">
+                <button id="subscribeBtn"><i class="fas fa-paper-plane"></i> Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CineMagic</h3>
+                    <p>Your ultimate destination for movie recommendations, curated with love for cinema enthusiasts around the world.</p>
+                    <div class="social-icons">
+                        <a href="#" class="tooltip">
+                            <i class="fab fa-facebook-f"></i>
+                            <span class="tooltip-text">Facebook</span>
+                        </a>
+                        <a href="#" class="tooltip">
+                            <i class="fab fa-twitter"></i>
+                            <span class="tooltip-text">Twitter</span>
+                        </a>
+                        <a href="#" class="tooltip">
+                            <i class="fab fa-instagram"></i>
+                            <span class="tooltip-text">Instagram</span>
+                        </a>
+                        <a href="#" class="tooltip">
+                            <i class="fab fa-youtube"></i>
+                            <span class="tooltip-text">YouTube</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="#indian"><i class="fas fa-chevron-right"></i> Indian Cinema</a></li>
+                        <li><a href="#international"><i class="fas fa-chevron-right"></i> International Films</a></li>
+                        <li><a href="#streaming"><i class="fas fa-chevron-right"></i> TV Series</a></li>
+                        <li><a href="#awards"><i class="fas fa-chevron-right"></i> Award Winners</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Top Rated</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Action</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Drama</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Comedy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Thriller</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Documentary</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>About</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 CineMagic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Movie Detail Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <div class="modal-close" id="modalClose"><i class="fas fa-times"></i></div>
+            <div class="modal-body">
+                <div class="modal-poster" id="modalPoster"></div>
+                <div class="modal-details">
+                    <h2 class="modal-title" id="modalTitle">Movie Title</h2>
+                    <div class="modal-meta">
+                        <span id="modalYear"><i class="far fa-calendar-alt"></i> 2022</span>
+                        <span id="modalLanguage"><i class="fas fa-globe"></i> English</span>
+                        <span id="modalDuration"><i class="far fa-clock"></i> 120 min</span>
+                        <span class="rating" id="modalRating"><i class="fas fa-star"></i> 8.5</span>
+                    </div>
+                    
+                    <div class="genre-pills" id="modalGenres">
+                        <!-- Genres will be added dynamically -->
+                    </div>
+                    
+                    <p class="modal-synopsis" id="modalSynopsis">Movie synopsis goes here...</p>
+                    
+                    <div class="modal-cast">
+                        <h3>Cast</h3>
+                        <div class="cast-list" id="modalCast">
+                            <!-- Cast members will be added dynamically -->
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="watch-button" id="watchNowBtn"><i class="fas fa-play"></i> Watch Now</button>
+                        <button class="watchlist-button" id="addToWatchlistBtn"><i class="fas fa-plus"></i> Add to Watchlist</button>
+                    </div>
+                    
+                    <div class="similar-movies">
+                        <h3>Similar Movies</h3>
+                        <div class="similar-list" id="similarMovies">
+                            <!-- Similar movies will be added dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Movie Database
+        const movieDatabase = {
+            // Editor's Picks
+            editorsPicks: [
+                {
+                    id: "movie1",
+                    title: "Tumbbad",
+                    year: "2018",
+                    language: "Hindi",
+                    duration: "104 min",
+                    rating: "8.2",
+                    synopsis: "A mythological story about a goddess who created the entire universe. The plot revolves around the consequences when humans build a temple for her first-born.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMDhjZWViN2MtNzgxOS00NmI4LThiZDQtZDI3MzM4MDE4NTc0XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg",
+                    genres: ["Horror", "Fantasy", "Thriller"],
+                    recommendation: "must-watch",
+                    recommendationText: "Once in a Lifetime",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ],
+                    cast: [
+                        {name: "Sohum Shah", photo: "https://m.media-amazon.com/images/M/MV5BZDQzNTVkMDItYjRmZS00NWM1LWE4NzEtZTUxYzZhYmNkZDVkXkEyXkFqcGdeQXVyNDUzOTQ5MjY@._V1_.jpg"},
+                        {name: "Jyoti Malshe", photo: "https://m.media-amazon.com/images/M/MV5BMjA0MzU5NzgxMF5BMl5BanBnXkFtZTgwMjAyMTQzNTM@._V1_.jpg"},
+                        {name: "Anita Date", photo: "https://m.media-amazon.com/images/M/MV5BOWZiYzE4YzktMDlhZi00ZGNjLWI3MDQtOGU2YjFkOTJkZGU1XkEyXkFqcGdeQXVyNDUzOTQ5MjY@._V1_.jpg"},
+                    ],
+                    tags: ["trending", "award"]
+                },
+                {
+                    id: "movie2",
+                    title: "Spirited Away",
+                    year: "2001",
+                    language: "Japanese",
+                    duration: "125 min",
+                    rating: "8.6",
+                    synopsis: "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, where humans are changed into beasts.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMjlmZmI5MDctNDE2YS00YWE0LWE5ZWItZDBhYWQ0NTcxNWRhXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg",
+                    genres: ["Animation", "Adventure", "Fantasy"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" },
+                        { name: "hbo", icon: "fas fa-play" }
+                    ],
+                    cast: [
+                        {name: "Rumi Hiiragi", photo: "https://m.media-amazon.com/images/M/MV5BMzIwNTk1OTI5NF5BMl5BanBnXkFtZTgwMDA0MjI1MDE@._V1_.jpg"},
+                        {name: "Miyu Irino", photo: "https://m.media-amazon.com/images/M/MV5BMjA3NzYzODU4NV5BMl5BanBnXkFtZTgwMTQzMjA5MjE@._V1_.jpg"},
+                        {name: "Mari Natsuki", photo: "https://m.media-amazon.com/images/M/MV5BMTYxOTY4MjIxNV5BMl5BanBnXkFtZTgwNjcxMzA2MjE@._V1_.jpg"},
+                    ],
+                    tags: ["classic", "award"]
+                },
+                {
+                    id: "movie3",
+                    title: "RRR",
+                    year: "2022",
+                    language: "Telugu",
+                    duration: "187 min",
+                    rating: "7.9",
+                    synopsis: "A fictional story about two legendary revolutionaries and their journey away from home before they started fighting for their country in the 1920s.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BODUwNDNjYzctODUxNy00ZTA2LWIyYTEtMDc5Y2E5ZjBmNTMzXkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_.jpg",
+                    genres: ["Action", "Drama", "History"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ],
+                    cast: [
+                        {name: "Ram Charan", photo: "https://m.media-amazon.com/images/M/MV5BZGM4MzA2ZDgtOTIxMi00YTQwLWI0NzgtNGY4OWRiZjNlYzRmXkEyXkFqcGdeQXVyMTUyNjIwMDEw._V1_.jpg"},
+                        {name: "N.T. Rama Rao Jr.", photo: "https://m.media-amazon.com/images/M/MV5BYmIzMmUyNWYtMzg3NC00NjVmLTkwOTktMDI3MmY1Y2MxZTY5XkEyXkFqcGdeQXVyNDY5MTUyNjU@._V1_.jpg"},
+                        {name: "Ajay Devgn", photo: "https://m.media-amazon.com/images/M/MV5BNTYzMzc1MjI5MF5BMl5BanBnXkFtZTcwODk0MTUzNA@@._V1_.jpg"},
+                    ],
+                    tags: ["trending", "new"]
+                },
+                {
+                    id: "movie4",
+                    title: "Oppenheimer",
+                    year: "2023",
+                    language: "English",
+                    duration: "180 min",
+                    rating: "8.4",
+                    synopsis: "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMDBmYTZjNjUtN2M1MS00MTQ2LTk2ODgtNzc2M2QyZGE5NTVjXkEyXkFqcGdeQXVyNzAwMjU2MTY@._V1_.jpg",
+                    genres: ["Biography", "Drama", "History"],
+                    recommendation: "must-watch",
+                    recommendationText: "Once in a Lifetime",
+                    platforms: [
+                        { name: "apple", icon: "fab fa-apple" }
+                    ],
+                    cast: [
+                        {name: "Cillian Murphy", photo: "https://m.media-amazon.com/images/M/MV5BMTUzMjg1NzIyOV5BMl5BanBnXkFtZTYwMzg2Mjgy._V1_.jpg"},
+                        {name: "Emily Blunt", photo: "https://m.media-amazon.com/images/M/MV5BMjExNTM5ODA5MV5BMl5BanBnXkFtZTcwNzczMDY3OA@@._V1_.jpg"},
+                        {name: "Robert Downey Jr.", photo: "https://m.media-amazon.com/images/M/MV5BNzg1MTUyNDYxOF5BMl5BanBnXkFtZTgwNTQ4MTE2MjE@._V1_.jpg"},
+                    ],
+                    tags: ["trending", "award", "new"]
+                },
+                {
+                    id: "movie5",
+                    title: "The Grand Budapest Hotel",
+                    year: "2014",
+                    language: "English",
+                    duration: "99 min",
+                    rating: "8.1",
+                    synopsis: "A writer encounters the owner of an aging high-class hotel, who tells him of his early years serving as a lobby boy in the hotel's glorious years under an exceptional concierge.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMzM5NjUxOTEyMl5BMl5BanBnXkFtZTgwNjEyMDM0MDE@._V1_.jpg",
+                    genres: ["Comedy", "Adventure", "Drama"],
+                    recommendation: "good",
+                    recommendationText: "Really Good",
+                    platforms: [
+                        { name: "disney", icon: "fab fa-disney-plus" },
+                        { name: "hulu", icon: "fas fa-tv" }
+                    ],
+                    cast: [
+                        {name: "Ralph Fiennes", photo: "https://m.media-amazon.com/images/M/MV5BMzc5MjE1NDgyN15BMl5BanBnXkFtZTcwNzg2ODgwNA@@._V1_.jpg"},
+                        {name: "Tony Revolori", photo: "https://m.media-amazon.com/images/M/MV5BMTUxNTQxMjk2M15BMl5BanBnXkFtZTgwMTgxMTI5NTE@._V1_.jpg"},
+                        {name: "Adrien Brody", photo: "https://m.media-amazon.com/images/M/MV5BMjI4NzA5NzI0MV5BMl5BanBnXkFtZTgwMzIzNzg1NDE@._V1_.jpg"},
+                    ],
+                    tags: ["classic"]
+                },
+                {
+                    id: "movie6",
+                    title: "Parasite",
+                    year: "2019",
+                    language: "Korean",
+                    duration: "132 min",
+                    rating: "8.5",
+                    synopsis: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BYWZjMjk3ZTItODQ2ZC00NTY5LWE0ZDYtZTI3MjcwN2Q5NTVkXkEyXkFqcGdeQXVyODk4OTc3MTY@._V1_.jpg",
+                    genres: ["Drama", "Thriller"],
+                    recommendation: "must-watch",
+                    recommendationText: "Once in a Lifetime",
+                    platforms: [
+                        { name: "hulu", icon: "fas fa-tv" },
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ],
+                    cast: [
+                        {name: "Song Kang-ho", photo: "https://m.media-amazon.com/images/M/MV5BMzgxNDk2ODA0MV5BMl5BanBnXkFtZTgwNDk2OTkwMzI@._V1_.jpg"},
+                        {name: "Lee Sun-kyun", photo: "https://m.media-amazon.com/images/M/MV5BOTMxZDc0MjYtYjNhZS00OTJkLWIzZWMtYzVlOTVmNzk0MmQxXkEyXkFqcGdeQXVyNTI5NjIyMw@@._V1_.jpg"},
+                        {name: "Cho Yeo-jeong", photo: "https://m.media-amazon.com/images/M/MV5BMTQzNDY0ODM5Nl5BMl5BanBnXkFtZTgwMTgyMjIzMDE@._V1_.jpg"},
+                    ],
+                    tags: ["trending", "award"]
+                }
+            ],
+            
+            // Bollywood Movies
+            bollywood: [
+                {
+                    id: "bollywood1",
+                    title: "Animal",
+                    year: "2023",
+                    language: "Hindi",
+                    duration: "201 min",
+                    rating: "6.4",
+                    synopsis: "A son undergoes a remarkable transformation as the bond with his father begins to fracture, and he becomes consumed by a quest for vengeance.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNGViM2M4NmUtMmNkNy00MTQ5LTk5MDYtNmNhODAzODkwODM4XkEyXkFqcGdeQXVyMTY1NDY4NTIw._V1_.jpg",
+                    genres: ["Action", "Crime", "Drama"],
+                    recommendation: "average",
+                    recommendationText: "Average",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                },
+                {
+                    id: "bollywood2",
+                    title: "Dunki",
+                    year: "2023",
+                    language: "Hindi",
+                    duration: "160 min",
+                    rating: "6.8",
+                    synopsis: "Four friends from a village in Punjab dream of going to England for a better life. They take an unconventional route called 'Donkey Flight' to immigrate.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMzQ0NDRhNmItYzllYS00NDdmLWI5ZjgtYTUwNmIyMGZkZWJmXkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_.jpg",
+                    genres: ["Comedy", "Drama"],
+                    recommendation: "good",
+                    recommendationText: "Good",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                },
+                {
+                    id: "bollywood3",
+                    title: "12th Fail",
+                    year: "2023",
+                    language: "Hindi",
+                    duration: "147 min",
+                    rating: "8.8",
+                    synopsis: "The story of IPS Officer Manoj Kumar Sharma and his UPSC journey where he first failed in Class 12 but eventually triumphed against all odds.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNmM4ODU1MzktMzY3NC00MmI4LWIxY2YtOTUwZmMyOTI2NzQ2XkEyXkFqcGdeQXVyMTI1NDEyNTM5._V1_.jpg",
+                    genres: ["Biography", "Drama"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "disney", icon: "fab fa-disney-plus" }
+                    ]
+                },
+                {
+                    id: "bollywood4",
+                    title: "Rocky Aur Rani Kii Prem Kahaani",
+                    year: "2023",
+                    language: "Hindi",
+                    duration: "168 min",
+                    rating: "6.8",
+                    synopsis: "A rollercoaster journey of Rocky and Rani as they try to adjust to each other's contrasting families for three months before getting married.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNjI1ZDkyZDYtMjY3Yi00ZGRjLTk4M2QtZmIyOGE3N2E0MjlkXkEyXkFqcGdeQXVyMTUzNTgzNzM0._V1_.jpg",
+                    genres: ["Comedy", "Drama", "Romance"],
+                    recommendation: "good",
+                    recommendationText: "Good",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                },
+                {
+                    id: "bollywood5",
+                    title: "Jawan",
+                    year: "2023",
+                    language: "Hindi",
+                    duration: "169 min",
+                    rating: "7.0",
+                    synopsis: "A man is driven by a personal vendetta to rectify the wrongs in society, while keeping a promise made years ago. He comes up against a monstrous outlaw with no fear, who has caused extreme suffering to many.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNDA5OWE1NzEtZTc5Zi00NTBhLWFkNTEtYmJiZmRlY2E5N2E5XkEyXkFqcGdeQXVyMTUzNTgzNzM0._V1_.jpg",
+                    genres: ["Action", "Thriller"],
+                    recommendation: "good",
+                    recommendationText: "Good",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                }
+            ],
+            
+            // Malayalam Movies
+            malayalam: [
+                {
+                    id: "malayalam1",
+                    title: "2018",
+                    year: "2023",
+                    language: "Malayalam",
+                    duration: "144 min",
+                    rating: "8.1",
+                    synopsis: "Based on the 2018 Kerala floods, the film showcases the bravery and unity displayed by the people during the state's worst floods in nearly a century.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNGI1MTAxMWItZTFjMi00NWE5LWIyNDYtYzk2MDJjZmRmNDNhXkEyXkFqcGdeQXVyMTI1NDEyNTM5._V1_.jpg",
+                    genres: ["Drama", "Thriller"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "hbo", icon: "fas fa-play" }
+                    ]
+                },
+                {
+                    id: "malayalam2",
+                    title: "Drishyam",
+                    year: "2013",
+                    language: "Malayalam",
+                    duration: "160 min",
+                    rating: "8.2",
+                    synopsis: "A man goes to extreme lengths to save his family from the dark side of the law after they commit an unexpected crime.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BYmJhZmJlYTItZmZlNy00MGY0LTg0ZGMtNWFkYWU5NTA1YTNhXkEyXkFqcGdeQXVyODEyNjEwMDk@._V1_.jpg",
+                    genres: ["Crime", "Drama", "Thriller"],
+                    recommendation: "must-watch",
+                    recommendationText: "Once in a Lifetime",
+                    platforms: [
+                        { name: "disney", icon: "fab fa-disney-plus" }
+                    ]
+                },
+                {
+                    id: "malayalam3",
+                    title: "Kumbalangi Nights",
+                    year: "2019",
+                    language: "Malayalam",
+                    duration: "135 min",
+                    rating: "8.6",
+                    synopsis: "The film revolves around four brothers who share a love-hate relationship with each other and how their relationships evolve when three of them fall in love.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BZWYzOTNlMDItNGE3OS00NTQwLWE1ZjQtNDgxZTk1NDQ3Y2MzXkEyXkFqcGdeQXVyOTk3NTc2MzE@._V1_.jpg",
+                    genres: ["Comedy", "Drama", "Romance"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                },
+                {
+                    id: "malayalam4",
+                    title: "Aanum Pennum",
+                    year: "2021",
+                    language: "Malayalam",
+                    duration: "120 min",
+                    rating: "6.4",
+                    synopsis: "An anthology of three different stories that showcase the strength of women in different time periods.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BYmMxYzlhMWYtYTY5MC00OTZlLWFjNGEtNzBkNTNiNDEzNzNkXkEyXkFqcGdeQXVyMjkxNzQ1NDI@._V1_.jpg",
+                    genres: ["Drama", "Anthology"],
+                    recommendation: "good",
+                    recommendationText: "Good",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                },
+                {
+                    id: "malayalam5",
+                    title: "Premalu",
+                    year: "2024",
+                    language: "Malayalam",
+                    duration: "152 min",
+                    rating: "8.0",
+                    synopsis: "A lighthearted romantic comedy following the journey of Sachin, a young man who moves to Hyderabad and falls in love with Reenu.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMDc2YmI1M2ItMmM0ZS00ZDcxLThlOTQtY2M0YWY0YjQwZDYwXkEyXkFqcGdeQXVyMjkxNzQ1NDI@._V1_.jpg",
+                    genres: ["Romance", "Comedy"],
+                    recommendation: "good",
+                    recommendationText: "Really Good",
+                    platforms: [
+                        { name: "disney", icon: "fab fa-disney-plus" }
+                    ]
+                }
+            ],
+            
+            // Tamil Movies
+            tamil: [
+                {
+                    id: "tamil1",
+                    title: "Leo",
+                    year: "2023",
+                    language: "Tamil",
+                    duration: "164 min",
+                    rating: "7.1",
+                    synopsis: "Parthiban is a café owner in Theog who lives peacefully with his family. His life takes a turn when a gang of criminals, led by Anthony Das, comes looking for Antony Leo.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMmJhYTYxMGEtNjQ5NS00MWZiLWEwN2ItYjJmMWE2YTU1YWYxXkEyXkFqcGdeQXVyMTUzNTgzNzM0._V1_.jpg",
+                    genres: ["Action", "Crime", "Thriller"],
+                    recommendation: "good",
+                    recommendationText: "Good",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                },
+                {
+                    id: "tamil2",
+                    title: "Vikram",
+                    year: "2022",
+                    language: "Tamil",
+                    duration: "174 min",
+                    rating: "8.3",
+                    synopsis: "A special agent investigates a murder committed by a masked group of serial killers. However, a tangled maze of clues soon leads him to the drug kingpin of Chennai.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMmJhYTYxMGEtNjQ5NS00MWZiLWEwN2ItYjJmMWE2YTU1YWYxXkEyXkFqcGdeQXVyMTUzNTgzNzM0._V1_.jpg",
+                    genres: ["Action", "Thriller"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "disney", icon: "fab fa-disney-plus" }
+                    ]
+                },
+                {
+                    id: "tamil3",
+                    title: "Ponniyin Selvan: I",
+                    year: "2022",
+                    language: "Tamil",
+                    duration: "167 min",
+                    rating: "7.7",
+                    synopsis: "Vandiyathevan sets out to cross the Chola land to deliver a message from the Crown Prince Aditha Karikalan. Kundavai attempts to establish political peace as vassals and petty chieftains plot against the throne.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNmQ4YmM5NjMtZTZkZi00NzgzLWI3ZmYtMDUyNTM3MDJjNGEwXkEyXkFqcGdeQXVyMTUwMDg3OTQy._V1_.jpg",
+                    genres: ["Action", "Adventure", "Drama"],
+                    recommendation: "good",
+                    recommendationText: "Really Good",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" },
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                },
+                {
+                    id: "tamil4",
+                    title: "Jai Bhim",
+                    year: "2021",
+                    language: "Tamil",
+                    duration: "164 min",
+                    rating: "8.8",
+                    synopsis: "When a tribal man is arrested for a case of alleged theft, his wife turns to a human-rights lawyer to help bring justice.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BY2Y5ZWMwZDgtZDQxYy00Mjk0LThhY2YtMmU1MTRmMjVhMjRiXkEyXkFqcGdeQXVyMTI1NDEyNTM5._V1_.jpg",
+                    genres: ["Crime", "Drama"],
+                    recommendation: "must-watch",
+                    recommendationText: "Once in a Lifetime",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                },
+                {
+                    id: "tamil5",
+                    title: "Kanguva",
+                    year: "2024",
+                    language: "Tamil",
+                    duration: "165 min",
+                    rating: "6.8",
+                    synopsis: "Spanning two timelines, a tribal chief seeks revenge after his clan is brutally massacred. Centuries later, a descendant faces the same enemy reincarnated.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNGQxNTU4OTUtYmMzYS00MmI2LTkyYWYtOTU5MTM2MDM2M2UyXkEyXkFqcGdeQXVyMTUyNjIwMDEw._V1_.jpg",
+                    genres: ["Action", "Fantasy", "Historical"],
+                    recommendation: "average",
+                    recommendationText: "Average",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                }
+            ],
+            
+            // Oscar Winners
+            oscarWinners: [
+                {
+                    id: "oscar1",
+                    title: "Parasite",
+                    year: "2019",
+                    language: "Korean",
+                    duration: "132 min",
+                    rating: "8.5",
+                    synopsis: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BYWZjMjk3ZTItODQ2ZC00NTY5LWE0ZDYtZTI3MjcwN2Q5NTVkXkEyXkFqcGdeQXVyODk4OTc3MTY@._V1_.jpg",
+                    genres: ["Drama", "Thriller"],
+                    recommendation: "must-watch",
+                    recommendationText: "Once in a Lifetime",
+                    platforms: [
+                        { name: "hulu", icon: "fas fa-tv" },
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                },
+                {
+                    id: "oscar2",
+                    title: "Oppenheimer",
+                    year: "2023",
+                    language: "English",
+                    duration: "180 min",
+                    rating: "8.4",
+                    synopsis: "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMDBmYTZjNjUtN2M1MS00MTQ2LTk2ODgtNzc2M2QyZGE5NTVjXkEyXkFqcGdeQXVyNzAwMjU2MTY@._V1_.jpg",
+                    genres: ["Biography", "Drama", "History"],
+                    recommendation: "must-watch",
+                    recommendationText: "Once in a Lifetime",
+                    platforms: [
+                        { name: "apple", icon: "fab fa-apple" }
+                    ]
+                },
+                {
+                    id: "oscar3",
+                    title: "The Shape of Water",
+                    year: "2017",
+                    language: "English",
+                    duration: "123 min",
+                    rating: "7.3",
+                    synopsis: "At a top secret research facility in the 1960s, a lonely janitor forms a unique relationship with an amphibious creature that is being held in captivity.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNGNiNWQ5M2MtNGI0OC00MDA2LWI5NzEtMmZiYjVjMDEyOWYzXkEyXkFqcGdeQXVyMjM4NTM5NDY@._V1_.jpg",
+                    genres: ["Drama", "Fantasy", "Romance"],
+                    recommendation: "good",
+                    recommendationText: "Really Good",
+                    platforms: [
+                        { name: "disney", icon: "fab fa-disney-plus" }
+                    ]
+                },
+                {
+                    id: "oscar4",
+                    title: "Moonlight",
+                    year: "2016",
+                    language: "English",
+                    duration: "111 min",
+                    rating: "7.4",
+                    synopsis: "A young African-American man grapples with his identity and sexuality while experiencing the everyday struggles of childhood, adolescence, and burgeoning adulthood.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNzQxNTIyODAxMV5BMl5BanBnXkFtZTgwNzQyMDA3OTE@._V1_.jpg",
+                    genres: ["Drama"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "hulu", icon: "fas fa-tv" }
+                    ]
+                },
+                {
+                    id: "oscar5",
+                    title: "Everything Everywhere All at Once",
+                    year: "2022",
+                    language: "English/Mandarin",
+                    duration: "139 min",
+                    rating: "7.8",
+                    synopsis: "A middle-aged Chinese immigrant is swept up into an insane adventure in which she alone can save existence by exploring other universes and connecting with the lives she could have led.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BYTdiOTIyZTQtNmQ0OS00NjNlLWIzZTQtYzJlY2JmNzRkNzk3XkEyXkFqcGdeQXVyMTM1MTE1NDMx._V1_.jpg",
+                    genres: ["Action", "Adventure", "Comedy"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "hbo", icon: "fas fa-play" }
+                    ]
+                }
+            ],
+            
+            // Asian Cinema
+            asianCinema: [
+                {
+                    id: "asian1",
+                    title: "Spirited Away",
+                    year: "2001",
+                    language: "Japanese",
+                    duration: "125 min",
+                    rating: "8.6",
+                    synopsis: "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, where humans are changed into beasts.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMjlmZmI5MDctNDE2YS00YWE0LWE5ZWItZDBhYWQ0NTcxNWRhXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg",
+                    genres: ["Animation", "Adventure", "Fantasy"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" },
+                        { name: "hbo", icon: "fas fa-play" }
+                    ]
+                },
+                {
+                    id: "asian2",
+                    title: "Parasite",
+                    year: "2019",
+                    language: "Korean",
+                    duration: "132 min",
+                    rating: "8.5",
+                    synopsis: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BYWZjMjk3ZTItODQ2ZC00NTY5LWE0ZDYtZTI3MjcwN2Q5NTVkXkEyXkFqcGdeQXVyODk4OTc3MTY@._V1_.jpg",
+                    genres: ["Drama", "Thriller"],
+                    recommendation: "must-watch",
+                    recommendationText: "Once in a Lifetime",
+                    platforms: [
+                        { name: "hulu", icon: "fas fa-tv" },
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                },
+                {
+                    id: "asian3",
+                    title: "Oldboy",
+                    year: "2003",
+                    language: "Korean",
+                    duration: "120 min",
+                    rating: "8.4",
+                    synopsis: "After being kidnapped and imprisoned for fifteen years, Oh Dae-Su is released, only to find that he must find his captor in five days.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMTI3NTQyMzU5M15BMl5BanBnXkFtZTcwMTM2MjgyMQ@@._V1_.jpg",
+                    genres: ["Action", "Drama", "Mystery"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                },
+                {
+                    id: "asian4",
+                    title: "Grave of the Fireflies",
+                    year: "1988",
+                    language: "Japanese",
+                    duration: "89 min",
+                    rating: "8.5",
+                    synopsis: "A young boy and his little sister struggle to survive in Japan during World War II.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BZmY2NjUzNDQtNTgxNC00M2Q4LTljOWQtMjNjNDBjNWUxNmJlXkEyXkFqcGdeQXVyNTA4NzY1MzY@._V1_.jpg",
+                    genres: ["Animation", "Drama", "War"],
+                    recommendation: "must-watch",
+                    recommendationText: "Once in a Lifetime",
+                    platforms: [
+                        { name: "hulu", icon: "fas fa-tv" }
+                    ]
+                },
+                {
+                    id: "asian5",
+                    title: "Your Name",
+                    year: "2016",
+                    language: "Japanese",
+                    duration: "106 min",
+                    rating: "8.4",
+                    synopsis: "Two strangers find themselves linked in a bizarre way. When a connection forms, will distance be the only thing to keep them apart?",
+                    poster: "https://m.media-amazon.com/images/M/MV5BODRmZDVmNzUtZDA4ZC00NjhkLWI2M2UtN2M0ZDIzNDcxYThjL2ltYWdlXkEyXkFqcGdeQXVyNTk0MzMzODA@._V1_.jpg",
+                    genres: ["Animation", "Drama", "Fantasy"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                }
+            ],
+            
+            // European Cinema
+            europeanCinema: [
+                {
+                    id: "european1",
+                    title: "The 400 Blows",
+                    year: "1959",
+                    language: "French",
+                    duration: "99 min",
+                    rating: "8.1",
+                    synopsis: "A young boy, left without attention, delves into a life of petty crime.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BYTQ4MjA4NmYtYjRhNi00MTEwLTg0NjgtNjk3ODJlZGU4NjRkL2ltYWdlL2ltYWdlXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_.jpg",
+                    genres: ["Crime", "Drama"],
+                    recommendation: "must-watch",
+                    recommendationText: "Once in a Lifetime",
+                    platforms: [
+                        { name: "hbo", icon: "fas fa-play" }
+                    ]
+                },
+                {
+                    id: "european2",
+                    title: "Amélie",
+                    year: "2001",
+                    language: "French",
+                    duration: "122 min",
+                    rating: "8.3",
+                    synopsis: "Amélie is an innocent and naive girl in Paris with her own sense of justice. She decides to help those around her and, along the way, discovers love.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNDg4NjM1YjMtYmNhZC00MjM0LWFiZmYtNGY1YjA3MzZmODc5XkEyXkFqcGdeQXVyNDk3NzU2MTQ@._V1_.jpg",
+                    genres: ["Comedy", "Romance"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" },
+                        { name: "hbo", icon: "fas fa-play" }
+                    ]
+                },
+                {
+                    id: "european3",
+                    title: "The Intouchables",
+                    year: "2011",
+                    language: "French",
+                    duration: "112 min",
+                    rating: "8.5",
+                    synopsis: "After he becomes a quadriplegic from a paragliding accident, an aristocrat hires a young man from the projects to be his caregiver.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMTYxNDA3MDQwNl5BMl5BanBnXkFtZTcwNTU4Mzc1Nw@@._V1_.jpg",
+                    genres: ["Biography", "Comedy", "Drama"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                },
+                {
+                    id: "european4",
+                    title: "Persona",
+                    year: "1966",
+                    language: "Swedish",
+                    duration: "83 min",
+                    rating: "8.1",
+                    synopsis: "A nurse is put in charge of a mute actress and finds that their personae are melding together.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BM2U3YzkxNGMtYWE0YS00ODk0LTk1ZGEtNjk3ZTE0MTk4MzJjXkEyXkFqcGdeQXVyOTk4MjA5NjQ@._V1_.jpg",
+                    genres: ["Drama", "Thriller"],
+                    recommendation: "must-watch",
+                    recommendationText: "Once in a Lifetime",
+                    platforms: [
+                        { name: "hbo", icon: "fas fa-play" }
+                    ]
+                },
+                {
+                    id: "european5",
+                    title: "Run Lola Run",
+                    year: "1998",
+                    language: "German",
+                    duration: "80 min",
+                    rating: "7.7",
+                    synopsis: "After a botched money delivery, Lola has 20 minutes to come up with 100,000 Deutschmarks.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNWQxY2MyNmUtOTkxZC00MmQ3LWFkMjMtNWU3YmFlZDM5YTBhXkEyXkFqcGdeQXVyMTQxNzMzNDI@._V1_.jpg",
+                    genres: ["Crime", "Drama", "Thriller"],
+                    recommendation: "good",
+                    recommendationText: "Really Good",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                }
+            ],
+            
+            // Netflix Trending
+            netflixTrending: [
+                {
+                    id: "netflix1",
+                    title: "The Diplomat",
+                    year: "2023",
+                    language: "English",
+                    duration: "50 min per episode",
+                    rating: "7.8",
+                    synopsis: "A career diplomat lands a high-profile job as the ambassador to the UK amid an international crisis, testing her skills — and her marriage.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BZjY5ZjQyMjMtMmEwOC00Nzc2LTllYTItMmU2MzJjNTg1NjcxXkEyXkFqcGdeQXVyNjUxMjc1OTM@._V1_.jpg",
+                    genres: ["Drama", "Thriller"],
+                    recommendation: "good",
+                    recommendationText: "Really Good",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                },
+                {
+                    id: "netflix2",
+                    title: "3 Body Problem",
+                    year: "2024",
+                    language: "English",
+                    duration: "60 min per episode",
+                    rating: "7.4",
+                    synopsis: "A young woman's fateful decision in 1960s China reverberates across space and time into the present day, where a group of brilliant scientists face the threat of alien invasion.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BMDU0NzkyMzctMjk5Ny00NzIwLWI2ZmEtZTI2ZThhZmUxMGQ2XkEyXkFqcGdeQXVyMTUzMTg2ODkz._V1_.jpg",
+                    genres: ["Drama", "Mystery", "Sci-Fi"],
+                    recommendation: "good",
+                    recommendationText: "Really Good",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                },
+                {
+                    id: "netflix3",
+                    title: "Wednesday",
+                    year: "2022",
+                    language: "English",
+                    duration: "45 min per episode",
+                    rating: "8.1",
+                    synopsis: "Wednesday Addams is sent to Nevermore Academy, a bizarre boarding school where she attempts to master her psychic powers, stop a killing spree, and solve the supernatural mystery that affected her family.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BM2ZmMjEyZmYtOGM4YS00YTNhLWE3ZDMtNzQxM2RhNjBlODIyXkEyXkFqcGdeQXVyMTUzMTg2ODkz._V1_.jpg",
+                    genres: ["Comedy", "Crime", "Fantasy"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                },
+                {
+                    id: "netflix4",
+                    title: "Squid Game",
+                    year: "2021",
+                    language: "Korean",
+                    duration: "55 min per episode",
+                    rating: "8.0",
+                    synopsis: "Hundreds of cash-strapped players accept a strange invitation to compete in children's games. Inside, a tempting prize awaits — with deadly high stakes.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BYWE3MDVkN2EtNjQ5MS00ZDQ4LTliNzYtMjc2YWMzMDEwMTA3XkEyXkFqcGdeQXVyMTEzMTI1Mjk3._V1_.jpg",
+                    genres: ["Action", "Drama", "Mystery"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                },
+                {
+                    id: "netflix5",
+                    title: "The Night Agent",
+                    year: "2023",
+                    language: "English",
+                    duration: "50 min per episode",
+                    rating: "7.6",
+                    synopsis: "A low-level FBI agent who works in the basement of the White House answering a phone that never rings suddenly gets a call plunging him into a deadly conspiracy.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BZDI0MDA4YzktOWI2Ny00NTdmLTgzMDQtYzMxZGEzNmRlNzE1XkEyXkFqcGdeQXVyMTUzMTg2ODkz._V1_.jpg",
+                    genres: ["Action", "Crime", "Drama"],
+                    recommendation: "good",
+                    recommendationText: "Good",
+                    platforms: [
+                        { name: "netflix", icon: "fab fa-netflix" }
+                    ]
+                }
+            ],
+            
+            // Amazon Prime Trending
+            primeTrending: [
+                {
+                    id: "prime1",
+                    title: "Fallout",
+                    year: "2024",
+                    language: "English",
+                    duration: "60 min per episode",
+                    rating: "8.5",
+                    synopsis: "In a future post-apocalyptic world, the inhabitants of luxury fallout shelters return to the irradiated wasteland they abandoned centuries ago.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BYmEyNzI5YzctMjZiYS00YTdlLWI4MDQtMjY4ZWE5YTUxMTQ4XkEyXkFqcGdeQXVyMTUzMTg2ODkz._V1_.jpg",
+                    genres: ["Action", "Adventure", "Drama"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                },
+                {
+                    id: "prime2",
+                    title: "The Boys",
+                    year: "2019",
+                    language: "English",
+                    duration: "60 min per episode",
+                    rating: "8.7",
+                    synopsis: "A group of vigilantes set out to take down corrupt superheroes who abuse their superpowers.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNGEyOGJiNWEtMTgwMi00ODU4LTlkMjItZWI4NjFmMzgxZGM2XkEyXkFqcGdeQXVyNjcyNjcyMzQ@._V1_.jpg",
+                    genres: ["Action", "Comedy", "Crime"],
+                    recommendation: "must-watch",
+                    recommendationText: "Must Watch!",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                },
+                {
+                    id: "prime3",
+                    title: "Reacher",
+                    year: "2022",
+                    language: "English",
+                    duration: "50 min per episode",
+                    rating: "8.0",
+                    synopsis: "Jack Reacher, a veteran military police investigator, has recently entered civilian life when he is falsely accused of murder.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNjRjNmQ2NTItMGU3Yy00MmRjLTk4ZjQtNDQ5YjM2NTBiMTNlXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_.jpg",
+                    genres: ["Action", "Crime", "Drama"],
+                    recommendation: "good",
+                    recommendationText: "Really Good",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                },
+                {
+                    id: "prime4",
+                    title: "Citadel",
+                    year: "2023",
+                    language: "English",
+                    duration: "50 min per episode",
+                    rating: "6.1",
+                    synopsis: "Eight years after the fall of the global spy agency Citadel, two elite agents must reawaken their memories and mount a fight against the powerful syndicate, Manticore.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BYzA2MmM1MzAtMGVkMS00ZDI2LTlmZjQtODg5ZTYwMzQxODkxXkEyXkFqcGdeQXVyMTM1NjM2ODg1._V1_.jpg",
+                    genres: ["Action", "Thriller"],
+                    recommendation: "average",
+                    recommendationText: "Average",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                },
+                {
+                    id: "prime5",
+                    title: "The Lord of the Rings: The Rings of Power",
+                    year: "2022",
+                    language: "English",
+                    duration: "60 min per episode",
+                    rating: "7.0",
+                    synopsis: "Epic drama set thousands of years before the events of J.R.R. Tolkien's 'The Hobbit' and 'The Lord of the Rings' follows an ensemble cast of characters, both familiar and new, as they confront the long-feared re-emergence of evil to Middle-earth.",
+                    poster: "https://m.media-amazon.com/images/M/MV5BNTg3NjcxYzgtYjljNC00Y2I2LWE3YmMtOTliZTkwYTE1MmZiXkEyXkFqcGdeQXVyNTY4NDc5MDE@._V1_.jpg",
+                    genres: ["Action", "Adventure", "Drama"],
+                    recommendation: "good",
+                    recommendationText: "Good",
+                    platforms: [
+                        { name: "prime", icon: "fab fa-amazon" }
+                    ]
+                }
+            ],
+            
+            // Actors
+            actors: [
+                {
+                    id: "actor1",
+                    name: "Shah Rukh Khan",
+                    details: "Bollywood • 100+ Films",
+                    movies: "Pathaan, DDLJ, Chak De! India",
+                    photo: "https://m.media-amazon.com/images/M/MV5BZDk1ZmU0NGYtMzQ2Yi00N2NjLTkyNWEtZWE2NTU4NTJiZGUzXkEyXkFqcGdeQXVyMTExNDQ2MTI@._V1_.jpg",
+                    category: "bollywood"
+                },
+                {
+                    id: "actor2",
+                    name: "Leonardo DiCaprio",
+                    details: "Hollywood • 30+ Films",
+                    movies: "Titanic, Inception, The Revenant",
+                    photo: "https://m.media-amazon.com/images/M/MV5BMjI0MTg3MzI0M15BMl5BanBnXkFtZTcwMzQyODU2Mw@@._V1_.jpg",
+                    category: "hollywood"
+                },
+                {
+                    id: "actor3",
+                    name: "Kamal Haasan",
+                    details: "Tamil • 230+ Films",
+                    movies: "Vikram, Nayakan, Hey Ram",
+                    photo: "https://m.media-amazon.com/images/M/MV5BNjUzMDU5NzYzM15BMl5BanBnXkFtZTgwNjU0MzE1NjE@._V1_.jpg",
+                    category: "south-indian"
+                },
+                {
+                    id: "actor4",
+                    name: "Meryl Streep",
+                    details: "Hollywood • 80+ Films",
+                    movies: "The Devil Wears Prada, Sophie's Choice",
+                    photo: "https://m.media-amazon.com/images/M/MV5BMTU4Mjk5MDExOF5BMl5BanBnXkFtZTcwOTU1MTMyMw@@._V1_.jpg",
+                    category: "hollywood"
+                },
+                {
+                    id: "actor5",
+                    name: "Mohanlal",
+                    details: "Malayalam • 340+ Films",
+                    movies: "Drishyam, Lucifer, Spadikam",
+                    photo: "https://m.media-amazon.com/images/M/MV5BMjE0NTE3MjMwNl5BMl5BanBnXkFtZTgwMDc5NjQyNTM@._V1_.jpg",
+                    category: "south-indian"
+                },
+                {
+                    id: "actor6",
+                    name: "Cate Blanchett",
+                    details: "Australian • 70+ Films",
+                    movies: "Blue Jasmine, Elizabeth, Carol",
+                    photo: "https://m.media-amazon.com/images/M/MV5BMTc1MDI0MDg1NV5BMl5BanBnXkFtZTgwMDM3OTAzMTE@._V1_.jpg",
+                    category: "international"
+                },
+                {
+                    id: "actor7",
+                    name: "Aamir Khan",
+                    details: "Bollywood • 50+ Films",
+                    movies: "3 Idiots, Dangal, Lagaan",
+                    photo: "https://m.media-amazon.com/images/M/MV5BMjAwMjk3NDUzN15BMl5BanBnXkFtZTcwNjI4MTY0NA@@._V1_.jpg",
+                    category: "bollywood"
+                },
+                {
+                    id: "actor8",
+                    name: "Tom Hanks",
+                    details: "Hollywood • 90+ Films",
+                    movies: "Forrest Gump, Saving Private Ryan",
+                    photo: "https://m.media-amazon.com/images/M/MV5BMTQ2MjMwNDA3Nl5BMl5BanBnXkFtZTcwMTA2NDY3NQ@@._V1_.jpg",
+                    category: "hollywood"
+                },
+                {
+                    id: "actor9",
+                    name: "Song Kang-ho",
+                    details: "Korean • 40+ Films",
+                    movies: "Parasite, Memories of Murder",
+                    photo: "https://m.media-amazon.com/images/M/MV5BMzgxNDk2ODA0MV5BMl5BanBnXkFtZTgwNDk2OTkwMzI@._V1_.jpg",
+                    category: "international"
+                },
+                {
+                    id: "actor10",
+                    name: "Allu Arjun",
+                    details: "Telugu • 30+ Films",
+                    movies: "Pushpa, Arya, Ala Vaikunthapurramuloo",
+                    photo: "https://m.media-amazon.com/images/M/MV5BY2Y0ODI3NzItM2I1OC00NWQ4LTkwYTYtMmM5MzY5ZTU1MDE5XkEyXkFqcGdeQXVyNDAzNDk0MTQ@._V1_.jpg",
+                    category: "south-indian"
+                },
+                {
+                    id: "actor11",
+                    name: "Deepika Padukone",
+                    details: "Bollywood • 40+ Films",
+                    movies: "Padmaavat, Chennai Express, Piku",
+                    photo: "https://m.media-amazon.com/images/M/MV5BNzM0MDI1OTgtMjUyZi00NDM3LWE5ZjQtZDFkZGYyNGZlNjRiXkEyXkFqcGdeQXVyNTgyNTA4MjM@._V1_.jpg",
+                    category: "bollywood"
+                },
+                {
+                    id: "actor12",
